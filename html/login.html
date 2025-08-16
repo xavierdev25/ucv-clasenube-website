@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLASENUBE UCV</title>
+    <link rel="stylesheet" href="../Styles/loginestudiante.css">
+    <link rel="stylesheet" href="../Styles/fonts.css">
+    <style>
+        .base-blanca {
+            width: 950px;
+            min-height: 600px;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+            display: flex;
+            flex-direction: row;
+            align-items: stretch;
+            justify-content: center;
+            padding: 40px 20px 30px 20px;
+            margin: 40px auto;
+            padding: 0;
+            position: relative;
+        }
+        .botones-contraseña {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .boton-contraseña {
+            font-size: 20px;
+            padding: 10px 20px;
+            background-color: #ffffff;
+            border: 1px solid #ccc;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: background 0.2s;
+        }
+        .boton-contraseña:hover {
+            background-color: #e0e0e0;
+        }
+        .botones-contras h2 {
+            color: #000000;
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+        @media (max-width: 600px) {
+            .base-blanca {
+                width: 98vw;
+                min-height: 90vh;
+                padding: 10px 2vw;
+            }
+        }
+        
+        /* Oculta el botón de inicio de Dialogflow */
+        df-messenger {
+           --df-messenger-button-titlebar-display: none;
+        }
+
+        /* Estilos para tu nuevo botón de chatbot personalizado */
+        .custom-chatbot-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background-color: #1a73e8; /* Un color azul similar al de la imagen */
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 999;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.2s;
+        }
+        .custom-chatbot-button:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+
+<body>
+<div class="base-blanca" style="display: flex; flex-direction: row; align-items: stretch; justify-content: space-between;">
+    <div style="flex:1; display: flex; align-items: center; justify-content: center;">
+    </div>
+    <div class="contenedor" style="flex:2; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 40px 0 40px 0;">
+        <form class="formulario" action="../Scripts/ingresar.php" method="post" style="width: 100%; max-width: 350px;">
+            <h1 class="titulo">CLASENUBE UCV</h1>
+            <div class="campos">
+                <div class="campo__usuario">
+                    <input
+                        type="email"
+                        placeholder="Ingrese su Correo"
+                        required
+                        id="email"
+                        name="email"
+                    >
+                </div>
+                <div class="campo__contraseña">
+                    <input 
+                        type="password" 
+                        placeholder="Contraseña" 
+                        id="passwordInput"
+                        name="contra"
+                        required
+                        readonly
+                    >
+                </div>
+                <input type="submit" value="Ingresar">
+                <a href="OlvidoContrasena.html">¿Olvidaste tu contraseña?</a>
+            </div>
+        </form>
+        <div class="botones-contras" style="width: 100%; max-width: 350px;">
+            <h2>Ingrese su contraseña</h2>
+            <div class="botones-contraseña">
+                <button class="boton-contraseña" type="button" onclick="addToPassword('1')">1</button>
+                <button class="boton-contraseña" type="button" onclick="addToPassword('2')">2</button>
+                <button class="boton-contraseña" type="button" onclick="addToPassword('3')">3</button>
+                <button class="boton-contraseña" type="button" onclick="addToPassword('4')">4</button>
+                <button class="boton-contraseña" type="button" onclick="addToPassword('5')">5</button>
+                <button class="boton-contraseña" type="button" onclick="addToPassword('6')">6</button>
+                <button class="boton-contraseña" type="button" onclick="addToPassword('7')">7</button>
+                <button class="boton-contraseña" type="button" onclick="addToPassword('8')">8</button>
+                <button class="boton-contraseña" type="button" onclick="addToPassword('9')">9</button>
+                <button class="boton-contraseña" type="button" onclick="addToPassword('0')" style="grid-column: 1;">0</button>
+                <button class="boton-contraseña" type="button" onclick="clearPassword()" style="grid-column: 2 / span 2;">Limpiar</button>
+            </div>
+        </div>
+    </div>
+    <div class="columna-derecha">
+    </div>
+</div>
+
+<script>
+    function addToPassword(num) {
+        document.getElementById('passwordInput').value += num;
+    }
+    function clearPassword() {
+        document.getElementById('passwordInput').value = '';
+    }
+</script>
+
+<script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
+<df-messenger
+    chat-title="Robot de Clase Nube"
+    agent-id="7526d9c7-1a5a-45b8-aa9c-f8208e3b4ff7"
+    language-code="es"
+></df-messenger>
+
+<div class="custom-chatbot-button"></div>
+
+<script>
+    const dfMessenger = document.querySelector('df-messenger');
+    
+    // Espera a que el chatbot esté completamente cargado
+    dfMessenger.addEventListener('df-messenger-loaded', function () {
+        const customButton = document.querySelector('.custom-chatbot-button');
+        
+        // 1. Accede al "Shadow DOM" del componente de Dialogflow.
+        const shadowRoot = dfMessenger.shadowRoot;
+        
+        // 2. Encuentra el botón real que está dentro del Shadow DOM.
+        // Este selector apunta al contenedor del ícono del widget.
+        const internalButton = shadowRoot.querySelector('#widgetIcon');
+        
+        // 3. Si el botón interno existe...
+        if (internalButton) {
+            // 4. ...asigna un evento de clic a NUESTRO botón azul.
+            customButton.addEventListener('click', function () {
+                // 5. Cuando le demos clic, simula un clic en el botón interno.
+                internalButton.click();
+            });
+        }
+    });
+</script>
+    
+</body>
+</html>

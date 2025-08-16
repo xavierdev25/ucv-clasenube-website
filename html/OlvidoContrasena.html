@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recuperar Contraseña - ClaseNube UCV</title>
+    <link rel="stylesheet" href="../Styles/stylesRC.css">
+</head>
+<body>
+    <div class="contenedor">
+        <h1 class="titulo">Recuperar Contraseña</h1>
+        <div class="centrado">
+              <div class="formulario">   
+                  <h2>Ingresa tus datos</h2>
+                  <div class="campos">
+                      <form id="correoForm2" action="../Scripts/autenticar2.php" method="POST">
+                          <input type="email" id="correo" name="correo" placeholder="Ingresar Correo" required>
+                          <input type="submit" value="Enviar Código">
+                      </form>
+
+                      <form id="codigoForm" action="../Scripts/token2.php" method="POST" >
+                          <input class="token1" type="text" name="token" id="token" placeholder="Código" required>
+                          <input class="boton5" type="submit" value="Validar">
+                      </form>
+                  </div>
+                  <div class="enlaces"> 
+                      <a href="login.html">Volver al inicio</a>
+                  </div>
+              </div>
+        </div>
+   </div>
+
+    <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
+    <df-messenger
+      chat-title="Robot de Clase Nube"
+      agent-id="7526d9c7-1a5a-45b8-aa9c-f8208e3b4ff7"
+      language-code="es"
+    ></df-messenger>
+
+    <div class="custom-chatbot-button" title="Abrir Asistente">
+        <i class="fas fa-headset"></i>
+    </div>
+
+    <script>
+        const dfMessenger = document.querySelector('df-messenger');
+        const customButton = document.querySelector('.custom-chatbot-button');
+        
+        dfMessenger.addEventListener('df-messenger-loaded', function () {
+          const internalButton = dfMessenger.shadowRoot.querySelector('#widgetIcon');
+          
+          if (internalButton) {
+            customButton.addEventListener('click', function () {
+              internalButton.click();
+            });
+          }
+        });
+    </script>
+</body>
+</html>

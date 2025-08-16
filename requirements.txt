@@ -1,0 +1,52 @@
+# ClaseNube UCV - Requisitos del Sistema
+
+## Servidor Web
+- Apache 2.4+ (recomendado)
+- Nginx 1.18+ (alternativo)
+
+## PHP
+- PHP 7.4 o superior
+- Extensiones PHP requeridas:
+  - mysqli
+  - session
+  - json
+  - openssl (para PHPMailer)
+  - mbstring
+  - fileinfo
+  - curl (para integraciones externas)
+
+## Base de Datos
+- MySQL 5.7+ o MariaDB 10.2+
+- Usuario con permisos de lectura/escritura
+
+## Navegador Web
+- Chrome 80+
+- Firefox 75+
+- Safari 13+
+- Edge 80+
+
+## Dependencias Externas
+- Bootstrap 4.0.0 (incluido via CDN)
+- PHPMailer (incluido en el proyecto)
+- Dialogflow Messenger (incluido via CDN)
+
+## Configuración del Sistema
+- Memoria RAM: Mínimo 2GB (recomendado 4GB+)
+- Espacio en disco: Mínimo 1GB libre
+- Permisos de escritura en directorio uploads/
+
+## Configuración de PHP
+```ini
+; php.ini recomendado
+memory_limit = 256M
+upload_max_filesize = 50M
+post_max_size = 50M
+max_execution_time = 300
+session.gc_maxlifetime = 3600
+```
+
+## Notas de Instalación
+- Para desarrollo local, se recomienda usar XAMPP
+- En producción, configurar HTTPS
+- Configurar respaldos automáticos de la base de datos
+- Monitorear logs de errores de PHP y Apache 
